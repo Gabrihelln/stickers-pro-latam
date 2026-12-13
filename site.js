@@ -45,8 +45,15 @@ document.querySelectorAll("[data-plan]").forEach(a=>{const u=CHECKOUT[a.dataset.
 const track=$("#track"),dots=$("#dots"),N=21;
 track.innerHTML=Array.from({length:N},(_,i)=>`<img src="assets/story-${String(i+1).padStart(2,"0")}.jpg" alt="Muestra ${i+1}" loading="lazy">`).join("");
 dots.innerHTML=Array.from({length:N},()=>"<i></i>").join("");
-const imgs=[...track.children],ds=[...dots.children];let cur=4;
-function go(i){cur=(i+N)%N;imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));ds.forEach((d,k)=>d.classList.toggle("on",k===cur));
-  const im=imgs[cur];track.scrollTo({left:im.offsetLeft-track.clientWidth/2+im.clientWidth/2});}
-$(".prev").onclick=()=>go(cur-1);$(".next").onclick=()=>go(cur+1);imgs.forEach((im,k)=>im.onclick=()=>go(k));
-setInterval(()=>go(cur+1),3500);go(cur);
+const imgs=[...track.children],ds=[...dots.children];let cur=4,pausa=0,tScroll;
+function marca(i){cur=i;imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));ds.forEach((d,k)=>d.classList.toggle("on",k===cur));}
+function go(i,suave=true){marca((i+N)%N);const im=imgs[cur];
+  track.scrollTo({left:im.offsetLeft-track.clientWidth/2+im.offsetWidth/2,behavior:suave?"smooth":"auto"});}
+function maisPerto(){const c=track.scrollLeft+track.clientWidth/2;let m=0,d=1e9;
+  imgs.forEach((im,k)=>{const x=Math.abs(im.offsetLeft+im.offsetWidth/2-c);if(x<d){d=x;m=k;}});return m;}
+function interage(){pausa=Date.now()+6000;}
+track.addEventListener("scroll",()=>{clearTimeout(tScroll);tScroll=setTimeout(()=>{const k=maisPerto();if(k!==cur)marca(k);},120);},{passive:true});
+["pointerdown","touchstart","wheel"].forEach(ev=>track.addEventListener(ev,interage,{passive:true}));
+$(".prev").onclick=()=>{interage();go(cur-1);};$(".next").onclick=()=>{interage();go(cur+1);};
+imgs.forEach((im,k)=>im.onclick=()=>{interage();go(k);});
+setInterval(()=>{if(Date.now()>pausa&&!document.hidden)go(cur+1);},3500);go(cur,false);
