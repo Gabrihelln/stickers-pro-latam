@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stickers Pro — +24.000 Stickers en Español para tus Historias</title>
+<meta name="description" content="Biblioteca de stickers en español para Historias de Instagram y WhatsApp. Copia, pega y publica.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:title" content="Stickers Pro — +24.000 Stickers en Español">
+<meta property="og:description" content="Stickers en español para tus Historias de Instagram y WhatsApp. Copia, pega y publica.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="site.css">
+<!-- PIXEL: pegar aquí el código del Pixel de Meta -->
+</head>
+<body>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">✦ STICKERS PRO</span>
+      <h1><span class="accent">+24.000 Stickers</span><br>en español para dar vida a tus Historias</h1>
+      <p class="lead">Acceso inmediato a una biblioteca completa de stickers, trazos, sombras, marcos y elementos visuales para que tus Historias sean más bonitas, llamativas y listas para generar conversación.</p>
+      <a href="#planes" class="btn btn-wine">QUIERO MIS STICKERS</a>
+      <p class="micro">🛡 Acceso inmediato • Pago único • Android y iPhone</p>
+    </div>
+    <!-- MOCKUP DEL HERO: cambiar las dos imágenes por las que envíe Gabriel -->
+    <div class="phones">
+      <div class="phone back"><div class="screen"><img src="assets/hero-pantalla-1.jpg" alt="Carpetas del pack en el celular"></div></div>
+      <div class="phone front"><div class="screen"><img src="assets/hero-pantalla-2.jpg" alt="Historia con stickers"></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. BENEFICIOS -->
+<section class="sec">
+  <div class="wrap center">
+    <h2>Tu contenido sube de nivel</h2>
+    <p class="sub">Más agilidad, estilo y conexión para crear Historias que te valoran y que invitan a responder.</p>
+    <div class="cards4" id="beneficios"></div>
+    <hr class="sep">
+    <h3 class="small-title">Hecho para quien crea, vende y se conecta</h3>
+    <div class="chips">
+      <span>Creadoras de contenido</span><span>Tiendas y emprendedoras</span><span>Profesionales de belleza</span><span>Quien quiere más interacción</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CARRUSEL DE MUESTRAS -->
+<section class="sec alt">
+  <div class="wrap center">
+    <h2>Historias que muestran tu identidad</h2>
+    <p class="sub">Frases, fechas, nichos y llamados en diferentes estilos. Mira 15 muestras reales del pack.</p>
+  </div>
+  <div class="carousel">
+    <button class="nav prev" aria-label="Anterior">‹</button>
+    <div class="track" id="track"></div>
+    <button class="nav next" aria-label="Siguiente">›</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="center"><a href="#planes" class="btn btn-green">QUIERO MIS HISTORIAS EN DESTAQUE</a></div>
+</section>
+
+<!-- 4. ORGANIZACIÓN -->
+<section class="sec">
+  <div class="wrap two">
+    <div>
+      <h2 class="left">Encuentra el sticker perfecto en pocos segundos</h2>
+      <p class="sub left">Nada de archivos sueltos ni carpetas confusas. Todo viene separado por nichos, categorías y versiones (con y sin borde) para facilitar tu rutina.</p>
+      <ul class="checks" id="organizacion"></ul>
+    </div>
+    <div class="center">
+      <!-- DEMO: cambiar por el video o la imagen de demostración -->
+      <div class="phone demo"><div class="screen"><img src="assets/story-05.jpg" alt="Demostración en el celular"></div></div>
+      <p class="caption">Mira una demostración del material en el celular.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. BONOS -->
+<section class="sec alt">
+  <div class="wrap center">
+    <h2>Bonos exclusivos del Plan Completo</h2>
+    <p class="sub">Más material para crear, vender y mantener tus Historias siempre actualizadas, incluido en el plan completo.</p>
+    <div class="bonos" id="bonos"></div>
+  </div>
+</section>
+
+<!-- 6. PLANES -->
+<section class="sec" id="planes">
+  <div class="wrap center">
+    <h2>¡Asegura tu pack!</h2>
+    <p class="sub">Historias más bonitas y llamativas. Elige el acceso ideal para lo que quieres crear.</p>
+    <div class="plans">
+      <div class="plan basic">
+        <h3>PLAN BÁSICO</h3>
+        <p class="tiny">Un solo pago</p>
+        <p class="price">US$ 3,90 <small>/ único</small></p>
+        <ul class="checks sm" id="lista-basico"></ul>
+        <a class="btn btn-soft" data-plan="basico" href="#">ELEGIR BÁSICO</a>
+      </div>
+      <div class="plan pro">
+        <span class="ribbon">EL MÁS VENDIDO 🏆</span>
+        <h3>PLAN COMPLETO</h3>
+        <p class="tiny">De <s>US$ 29</s> por solo</p>
+        <p class="price">US$ 6,90 <small>/ único</small></p>
+        <ul class="checks sm light" id="lista-completo"></ul>
+        <hr class="sep dark">
+        <ul class="checks sm light bonus" id="lista-bonos"></ul>
+        <a class="btn btn-green full" data-plan="completo" href="#">QUIERO EL PLAN COMPLETO</a>
+        <p class="tiny center">🛡 Acceso de por vida + todos los bonos</p>
+      </div>
+    </div>
+    <p class="tiny">Pago único • Acceso inmediato • 7 días de garantía</p>
+  </div>
+</section>
+
+<!-- 7. GARANTÍA -->
+<section class="guarantee">
+  <div class="wrap g-grid">
+    <div class="seal">🛡<span>PRUEBA SIN MIEDO</span></div>
+    <div>
+      <h2 class="left">7 días de garantía incondicional</h2>
+      <p class="sub left">Prueba el material sin riesgo durante 7 días. Si no es para ti, pide el reembolso dentro del plazo de garantía y te devolvemos el 100%.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="sec">
+  <div class="wrap narrow center">
+    <h2>Resuelve tus dudas</h2>
+    <p class="sub">Mira los detalles y decide con más confianza.</p>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<!-- 9. CTA FINAL -->
+<section class="final">
+  <div class="wrap center">
+    <h2>¿Lista para transformar tus Historias?<br><span class="accent">Tu próximo contenido empieza aquí.</span></h2>
+    <p class="lead">Elige tu plan y accede a la colección de stickers para crear publicaciones con más personalidad y practicidad.</p>
+    <a href="#planes" class="btn btn-wine">QUIERO EMPEZAR AHORA</a>
+    <p class="micro">🛡 Pago único • Acceso inmediato • 7 días de garantía</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>© 2027 Stickers Pro. Todos los derechos reservados.</p>
+  <p>Stickers Pro • Stickers, trazos, sombras y elementos para Historias.</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

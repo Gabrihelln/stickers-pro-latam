@@ -1,0 +1,52 @@
+// ====== CONFIGURACIÓN ======
+const CHECKOUT = { basico: "", completo: "" }; // Gabriel envía los links
+
+const BENEFICIOS = [
+  ["⚡","Crea en minutos","Ahorra tiempo con stickers listos. Elige, pega y publica en minutos."],
+  ["💬","Acerca a las personas","Historias que invitan a responder y acercan a tu público en cada publicación."],
+  ["✨","Tu marca en detalle","Un visual llamativo que valoriza tu identidad y tu negocio."],
+  ["👀","Atrapa las miradas","Detalles que hacen que tus ideas se destaquen entre tantas Historias."]
+];
+const ORGANIZACION = [
+  "60 nichos: ventas, belleza, comida, moda, hogar, rutina, fe, salud y más",
+  "Cada sticker en 2 versiones: sin borde y con borde punteado",
+  "5 estilos de letra diferentes para cada frase",
+  "+500 trazos, flechas, círculos y marcos sueltos para editar tus fotos",
+  "PNG transparente: funciona en Instagram y WhatsApp, Android y iPhone"
+];
+const BONOS = [
+  ["bono-1.jpg","Bono 01:","+1.600 Fechas Especiales","Año Nuevo, San Valentín, Día de la Mujer, de la Madre, del Padre, Black Friday, cumpleaños y vuelta a clases.","US$ 9"],
+  ["bono-2.jpg","Bono 02:","Sombras y Mockups","300 sombras de luz, sombras de piso, efectos y marcos (celular, polaroid, arco) para que tus productos se vean profesionales.","US$ 9"],
+  ["bono-3.jpg","Bono 03:","English Vibes","+1.600 stickers en inglés para quien ama mezclar idiomas: good vibes, self love, business, fitness y más.","US$ 9"],
+  ["bono-4.jpg","Bono 04:","400 Capas + 30 Fondos","Capas para tus Destacados en 5 colores y fondos listos para tus Historias y Estados.","US$ 7"]
+];
+const LISTA_BASICO = ["+24.000 stickers en 60 nichos","+500 trazos y flechas","Acceso inmediato","7 días de garantía"];
+const LISTA_COMPLETO = ["+24.000 stickers en 60 nichos","+500 trazos y flechas","Con y sin borde, 5 estilos","Acceso de por vida e inmediato"];
+const LISTA_BONOS = ["+1.600 Fechas Especiales","Sombras y Mockups","English Vibes (+1.600 en inglés)","400 Capas + 30 Fondos"];
+const FAQ = [
+  ["¿Cómo recibo el material?","Después del pago recibes en tu correo el acceso a la carpeta con todos los stickers, separados por nicho. Puedes descargar solo lo que necesitas."],
+  ["¿Funciona en iPhone y Android?","Sí. Son imágenes PNG con fondo transparente: las guardas en tu galería y las pegas en tus Historias de Instagram o Estados de WhatsApp."],
+  ["¿Necesito alguna app de pago?","No. Solo necesitas Instagram o WhatsApp. Si quieres, puedes usarlos también en Canva o CapCut."],
+  ["¿El pago es seguro?","Sí. El pago se procesa en una plataforma segura y tus datos están protegidos."],
+  ["¿Tengo garantía?","Sí. Tienes 7 días para probar. Si no te gusta, pides el reembolso y te devolvemos el 100%."]
+];
+// ====== RENDER ======
+const $=s=>document.querySelector(s);
+$("#beneficios").innerHTML=BENEFICIOS.map(([i,t,d])=>`<div class="card"><div class="ic">${i}</div><h4>${t}</h4><p>${d}</p></div>`).join("");
+$("#organizacion").innerHTML=ORGANIZACION.map(x=>`<li>${x}</li>`).join("");
+$("#bonos").innerHTML=BONOS.map(([img,k,t,d,p])=>`<div class="bono"><img src="assets/${img}" alt="${t}"><div><b>${k}</b><h4>${t}</h4><p>${d}</p><p class="old"><s>${p}</s><strong>GRATIS en el Plan Completo</strong></p></div></div>`).join("");
+$("#lista-basico").innerHTML=LISTA_BASICO.map(x=>`<li>${x}</li>`).join("");
+$("#lista-completo").innerHTML=LISTA_COMPLETO.map(x=>`<li><b>${x}</b></li>`).join("");
+$("#lista-bonos").innerHTML=LISTA_BONOS.map(x=>`<li>${x}</li>`).join("");
+$("#faq").innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+document.querySelectorAll("[data-plan]").forEach(a=>{const u=CHECKOUT[a.dataset.plan];if(u)a.href=u;else a.addEventListener("click",e=>{e.preventDefault();alert("Checkout aún no configurado");});
+  a.addEventListener("click",()=>{if(window.fbq)fbq("trackCustom","CliqueCheckout",{plano:a.dataset.plan});});});
+// carrusel
+const track=$("#track"),dots=$("#dots"),N=15;
+track.innerHTML=Array.from({length:N},(_,i)=>`<img src="assets/story-${String(i+1).padStart(2,"0")}.jpg" alt="Muestra ${i+1}" loading="lazy">`).join("");
+dots.innerHTML=Array.from({length:N},()=>"<i></i>").join("");
+const imgs=[...track.children],ds=[...dots.children];let cur=4;
+function go(i){cur=(i+N)%N;imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));ds.forEach((d,k)=>d.classList.toggle("on",k===cur));
+  const im=imgs[cur];track.scrollTo({left:im.offsetLeft-track.clientWidth/2+im.clientWidth/2});}
+$(".prev").onclick=()=>go(cur-1);$(".next").onclick=()=>go(cur+1);imgs.forEach((im,k)=>im.onclick=()=>go(k));
+setInterval(()=>go(cur+1),3500);go(cur);
