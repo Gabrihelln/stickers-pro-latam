@@ -42,7 +42,7 @@ $("#faq").innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p
 document.querySelectorAll("[data-plan]").forEach(a=>{const u=CHECKOUT[a.dataset.plan];if(u)a.href=u;else a.addEventListener("click",e=>{e.preventDefault();alert("Checkout aún no configurado");});
   a.addEventListener("click",()=>{if(window.fbq)fbq("trackCustom","CliqueCheckout",{plano:a.dataset.plan});});});
 // carrusel
-const track=$("#track"),dots=$("#dots"),N=15;
+const track=$("#track"),dots=$("#dots"),N=21;
 track.innerHTML=Array.from({length:N},(_,i)=>`<img src="assets/story-${String(i+1).padStart(2,"0")}.jpg" alt="Muestra ${i+1}" loading="lazy">`).join("");
 dots.innerHTML=Array.from({length:N},()=>"<i></i>").join("");
 const imgs=[...track.children],ds=[...dots.children];let cur=4;
