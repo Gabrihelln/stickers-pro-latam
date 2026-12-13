@@ -1,5 +1,5 @@
 // ====== CONFIGURACIÓN ======
-const CHECKOUT = { basico: "", completo: "" }; // Gabriel envía los links
+const CHECKOUT = { basico: "https://pay.hotmart.com/K108946204J", completo: "https://pay.hotmart.com/L108948883O" }; // Gabriel envía los links
 
 const BENEFICIOS = [
   ["⚡","Crea en minutos","Ahorra tiempo con stickers listos. Elige, pega y publica en minutos."],
@@ -40,7 +40,7 @@ $("#lista-completo").innerHTML=LISTA_COMPLETO.map(x=>`<li><b>${x}</b></li>`).joi
 $("#lista-bonos").innerHTML=LISTA_BONOS.map(x=>`<li>${x}</li>`).join("");
 $("#faq").innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 document.querySelectorAll("[data-plan]").forEach(a=>{const u=CHECKOUT[a.dataset.plan];if(u)a.href=u;else a.addEventListener("click",e=>{e.preventDefault();alert("Checkout aún no configurado");});
-  a.addEventListener("click",()=>{if(window.fbq)fbq("trackCustom","CliqueCheckout",{plano:a.dataset.plan});});});
+  a.addEventListener("click",()=>{if(window.fbq){fbq("trackCustom","CliqueCheckout",{plano:a.dataset.plan});fbq("track","InitiateCheckout",{content_name:"Stickers Pro "+a.dataset.plan,currency:"USD",value:a.dataset.plan==="completo"?6.90:3.90});}});});
 // carrusel
 const track=$("#track"),dots=$("#dots"),N=21;
 track.innerHTML=Array.from({length:N},(_,i)=>`<img src="assets/story-${String(i+1).padStart(2,"0")}.jpg" alt="Muestra ${i+1}" loading="lazy">`).join("");
