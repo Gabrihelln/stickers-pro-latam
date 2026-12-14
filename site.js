@@ -2,10 +2,10 @@
 const CHECKOUT = { basico: "https://pay.hotmart.com/K108946204J?checkoutMode=10", completo: "https://pay.hotmart.com/L108948883O?checkoutMode=10" }; // Gabriel envía los links
 
 const BENEFICIOS = [
-  ["⚡","Crea en minutos","Ahorra tiempo con stickers listos. Elige, pega y publica en minutos."],
-  ["💬","Acerca a las personas","Historias que invitan a responder y acercan a tu público en cada publicación."],
-  ["✨","Tu marca en detalle","Un visual llamativo que valoriza tu identidad y tu negocio."],
-  ["👀","Atrapa las miradas","Detalles que hacen que tus ideas se destaquen entre tantas Historias."]
+  ["✨","Historias más bonitas","Una apariencia profesional y elegante que refleja el valor de tu trabajo."],
+  ["👀","Retén la atención","Elementos que hacen que las personas se detengan y lean lo que tienes para decir."],
+  ["💬","Más interacción","Stickers estratégicos que generan clics, respuestas e interacciones reales."],
+  ["⚡","Contenido rápido","No pierdas más tiempo intentando crear. Copia, pega y publica en segundos."]
 ];
 const ORGANIZACION = [
   "60 nichos: ventas, belleza, comida, moda, hogar, rutina, fe, salud y más",
