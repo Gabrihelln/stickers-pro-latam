@@ -8,11 +8,11 @@ const BENEFICIOS = [
   ["⚡","Contenido rápido","No pierdas más tiempo intentando crear. Copia, pega y publica en segundos."]
 ];
 const ORGANIZACION = [
-  "60 nichos: ventas, belleza, comida, moda, hogar, rutina, fe, salud y más",
-  "Cada sticker en 2 versiones: sin borde y con borde punteado",
-  "5 estilos de letra diferentes para cada frase",
-  "+500 trazos, flechas, círculos y marcos sueltos para editar tus fotos",
-  "PNG transparente: funciona en Instagram y WhatsApp, Android y iPhone"
+  "+24.000 stickers exclusivos",
+  "Organizados por categorías",
+  "Solo copia y pega en Instagram",
+  "Acceso inmediato después del pago",
+  "Funciona en Android y iPhone"
 ];
 const BONOS = [
   ["bono-1.jpg","Bono 01:","+1.600 Fechas Especiales","Año Nuevo, San Valentín, Día de la Mujer, de la Madre, del Padre, Black Friday, cumpleaños y vuelta a clases.","US$ 9"],
