@@ -20,7 +20,7 @@ const BONOS = [
   ["bono-3.jpg","Bono 03:","English Vibes","+1.600 stickers en inglés para quien ama mezclar idiomas: good vibes, self love, business, fitness y más.","US$ 9"],
   ["bono-4.jpg","Bono 04:","400 Capas + 30 Fondos","Capas para tus Destacados en 5 colores y fondos listos para tus Historias y Estados.","US$ 7"]
 ];
-const LISTA_BASICO = ["+24.000 stickers en 60 nichos","+500 trazos y flechas","Acceso inmediato","7 días de garantía"];
+const LISTA_BASICO = ["+24.000 stickers en 60 nichos","+500 trazos y flechas","Con y sin borde, 5 estilos","Acceso de por vida e inmediato","7 días de garantía"];
 const LISTA_COMPLETO = ["+24.000 stickers en 60 nichos","+500 trazos y flechas","Con y sin borde, 5 estilos","Acceso de por vida e inmediato"];
 const LISTA_BONOS = ["+1.600 Fechas Especiales","Sombras y Mockups","English Vibes (+1.600 en inglés)","400 Capas + 30 Fondos"];
 const FAQ = [
