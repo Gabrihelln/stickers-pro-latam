@@ -1,5 +1,5 @@
 // ====== CONFIGURACIÓN ======
-const CHECKOUT = { basico: "https://pay.hotmart.com/K108946204J", completo: "https://pay.hotmart.com/L108948883O?checkoutMode=10" }; // Gabriel envía los links
+const CHECKOUT = { basico: "https://pay.hotmart.com/K108946204J?checkoutMode=10", completo: "https://pay.hotmart.com/L108948883O?checkoutMode=10" }; // Gabriel envía los links
 
 const BENEFICIOS = [
   ["⚡","Crea en minutos","Ahorra tiempo con stickers listos. Elige, pega y publica en minutos."],
